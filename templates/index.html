@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio | Blog Flask{% endblock %}
+
+{% block content %}
+    {% if latest_post %}
+        <article class="post-card featured-post">
+            {% if latest_post["image_filename"] %}
+                <img
+                    class="post-hero"
+                    src="{{ url_for('uploaded_image', filename=latest_post['image_filename']) }}"
+                    alt="Imagem da postagem {{ latest_post['title'] }}"
+                >
+            {% endif %}
+            <div class="post-content">
+                <p class="post-meta">Postagem mais recente</p>
+                <h1>{{ latest_post["title"] }}</h1>
+                <p class="post-date">{{ latest_post["created_at"] }}</p>
+                <div class="post-body">{{ latest_post["content"] | replace('\n', '<br>') | safe }}</div>
+            </div>
+        </article>
+
+        <section class="post-list-section">
+            <div class="section-head">
+                <h2>Outras postagens</h2>
+                <p>Abra as postagens antigas pela lista abaixo.</p>
+            </div>
+            {% if post_list %}
+                <div class="post-list">
+                    {% for post in post_list %}
+                        <article class="post-list-item">
+                            {% if post["image_filename"] %}
+                                <img
+                                    class="post-thumb"
+                                    src="{{ url_for('uploaded_image', filename=post['image_filename']) }}"
+                                    alt="Miniatura da postagem {{ post['title'] }}"
+                                >
+                            {% else %}
+                                <div class="post-thumb placeholder">Sem imagem</div>
+                            {% endif %}
+                            <div>
+                                <h3>{{ post["title"] }}</h3>
+                                <p>{{ post["created_at"] }}</p>
+                                <a class="text-link" href="{{ url_for('show_post', post_id=post['id']) }}">Abrir postagem</a>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>Nao ha postagens antigas no momento.</p>
+            {% endif %}
+        </section>
+    {% else %}
+        <section class="empty-state">
+            <h1>Nenhuma postagem publicada</h1>
+            <p>Entre no painel admin para criar a primeira postagem.</p>
+        </section>
+    {% endif %}
+{% endblock %}

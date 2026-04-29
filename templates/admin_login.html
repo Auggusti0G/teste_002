@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Login Admin | Blog Flask{% endblock %}
+
+{% block content %}
+    <section class="auth-card">
+        <div class="section-head">
+            <p class="eyebrow">Area administrativa</p>
+            <h1>Acesso do administrador</h1>
+            <p>Usuario inicial: <strong>admin</strong> | Senha inicial: <strong>admin</strong></p>
+        </div>
+
+        <form class="form-card" method="post">
+            <label for="username">Usuario</label>
+            <input id="username" name="username" type="text" value="admin" required>
+
+            <label for="password">Senha</label>
+            <input id="password" name="password" type="password" value="admin" required>
+
+            <button type="submit">Entrar</button>
+        </form>
+    </section>
+{% endblock %}

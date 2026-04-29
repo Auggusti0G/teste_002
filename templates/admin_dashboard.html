@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Painel Admin | Blog Flask{% endblock %}
+
+{% block content %}
+    <section class="admin-grid">
+        <div class="panel-card">
+            <div class="section-head">
+                <p class="eyebrow">Painel</p>
+                <h1>Nova postagem</h1>
+            </div>
+
+            <form class="form-card" method="post" enctype="multipart/form-data">
+                <label for="title">Titulo</label>
+                <input id="title" name="title" type="text" required>
+
+                <label for="content">Conteudo</label>
+                <textarea id="content" name="content" rows="10" required></textarea>
+
+                <label for="image">Imagem de capa</label>
+                <input id="image" name="image" type="file" accept=".png,.jpg,.jpeg,.gif,.webp">
+
+                <button type="submit">Publicar postagem</button>
+            </form>
+        </div>
+
+        <div class="panel-card">
+            <div class="section-head">
+                <p class="eyebrow">Historico</p>
+                <h2>Postagens criadas</h2>
+            </div>
+
+            {% if posts %}
+                <div class="post-list compact">
+                    {% for post in posts %}
+                        <article class="post-list-item">
+                            {% if post["image_filename"] %}
+                                <img
+                                    class="post-thumb"
+                                    src="{{ url_for('uploaded_image', filename=post['image_filename']) }}"
+                                    alt="Miniatura da postagem {{ post['title'] }}"
+                                >
+                            {% else %}
+                                <div class="post-thumb placeholder">Sem imagem</div>
+                            {% endif %}
+                            <div>
+                                <h3>{{ post["title"] }}</h3>
+                                <p>{{ post["created_at"] }}</p>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>Nenhuma postagem cadastrada ate agora.</p>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}
